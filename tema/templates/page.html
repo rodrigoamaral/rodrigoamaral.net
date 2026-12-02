@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% set secao = 'sobre' if page.save_as == 'index.html' else '' %}
+{% block titulo %}{% if page.save_as == 'index.html' %}{{ SITENAME }}{% else %}{{ page.title|striptags }} · {{ SITENAME }}{% endif %}{% endblock %}
+{% block meta %}{% if page.description %}<meta name="description" content="{{ page.description|striptags }}">{% endif %}{% endblock %}
+{% block conteudo %}
+<article>
+<h1>{{ page.title }}</h1>
+{% if page.arquivo %}<p class="aviso">Página de arquivo. Pode estar desatualizada.</p>{% endif %}
+{{ page.content }}
+</article>
+{% endblock %}

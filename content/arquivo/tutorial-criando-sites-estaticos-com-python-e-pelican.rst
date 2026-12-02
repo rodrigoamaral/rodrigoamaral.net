@@ -2,6 +2,8 @@ Tutorial: Criando sites estáticos com Python e Pelican
 ######################################################
 
 :date: 2013-07-16 20:37
+:url: 2013/07/16/tutorial-criando-sites-estaticos-com-python-e-pelican/
+:save_as: 2013/07/16/tutorial-criando-sites-estaticos-com-python-e-pelican/index.html
 :summary: Aprenda os primeiros passos para criar um site de forma rápida usando o Pelican, um gerador de sites estáticos escrito em Python.
 
 

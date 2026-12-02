@@ -2,6 +2,8 @@ Nomeando fatias de sequências em Python
 #######################################
 
 :date: 2013-06-07 17:55
+:url: 2013/06/07/nomeando-fatias-de-sequencias-em-python/
+:save_as: 2013/06/07/nomeando-fatias-de-sequencias-em-python/index.html
 :summary: Uma rápida explicação sobre como funciona a manipulção de objetos do tipo slice no Python.
 
 .. image:: {static}/images/pizza.jpg

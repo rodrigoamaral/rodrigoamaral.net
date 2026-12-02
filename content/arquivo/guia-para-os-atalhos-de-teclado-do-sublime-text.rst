@@ -2,6 +2,8 @@ Guia para os atalhos de teclado do Sublime Text
 ###############################################
 
 :date: 2013-03-20 18:51
+:url: 2013/03/20/guia-para-os-atalhos-de-teclado-do-sublime-text/
+:save_as: 2013/03/20/guia-para-os-atalhos-de-teclado-do-sublime-text/index.html
 :summary: Algumas dicas para descobrir e memorizar os atalhos de teclado do Sublime Text.
 
 .. image:: {static}/images/sublime_text.png

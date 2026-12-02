@@ -2,6 +2,8 @@ Para que serve a variável __all__ em Python?
 ############################################
 
 :date: 2021-05-29
+:url: 2021/05/29/para-que-serve-a-variavel-__all__-em-python/
+:save_as: 2021/05/29/para-que-serve-a-variavel-__all__-em-python/index.html
 :summary: Uma breve explicação sobre como a variável especial __all__ pode ser útil na organização do código de pacotes Python
 :cover: images/python-code.jpg
 

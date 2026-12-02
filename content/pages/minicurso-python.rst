@@ -1,6 +1,7 @@
 Introdução Prática à Programação em Python
 ###########################################
 
+:arquivo: sim
 :title: Introdução Prática à Programação em Python
 :description: Material de apoio para o minicurso Introdução Prática à Programação em Python
 :slug: minicurso-python

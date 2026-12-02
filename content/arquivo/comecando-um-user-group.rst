@@ -2,6 +2,8 @@ Começando um user group: a experiência do PUG-PE
 ################################################
 
 :date: 2010-04-27 21:43
+:url: 2010/04/27/comecando-um-user-group-a-experiencia-do-pug-pe/
+:save_as: 2010/04/27/comecando-um-user-group-a-experiencia-do-pug-pe/index.html
 :summary: Um pouco do que foi a experiência de fazer parte dos primeiros passos do Python User Group de Pernambuco.
 
 

@@ -2,6 +2,8 @@ Pragmatic Thinking and Learning
 ###############################
 
 :date: 2010-03-30 23:11
+:url: 2010/03/30/pragmatic-thinking-and-learning/
+:save_as: 2010/03/30/pragmatic-thinking-and-learning/index.html
 :summary: Resenha do livro Pragmatic Thinking and Learning
 
 .. image:: {static}/images/pragmatic-thinking.jpg

@@ -2,6 +2,8 @@ Qual a melhor IDE para Python?
 ##############################
 
 :date: 2012-11-11 19:40
+:url: 2012/11/11/qual-a-melhor-ide-para-python/
+:save_as: 2012/11/11/qual-a-melhor-ide-para-python/index.html
 :summary: Uma tentativa de responder uma das dúvidas mais comuns dos iniciantes em Python.
 
 Há alguns dias, o post `IDEs Are a Language

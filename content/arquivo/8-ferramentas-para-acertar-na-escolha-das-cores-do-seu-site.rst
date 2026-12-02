@@ -2,6 +2,8 @@
 ###########################################################
 
 :date: 2013-07-22 18:23
+:url: 2013/07/22/8-ferramentas-para-acertar-na-escolha-das-cores-do-seu-site/
+:save_as: 2013/07/22/8-ferramentas-para-acertar-na-escolha-das-cores-do-seu-site/index.html
 :summary: Uma lista de algumas ferramentas e referências que uso para escolher cores que combinam entre si.
 
 

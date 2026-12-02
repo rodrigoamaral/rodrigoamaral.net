@@ -36,7 +36,7 @@ Todo push gera o site no GitHub Actions; um push na `master` também o envia par
 | `SSH_KEY` | Chave privada usada só para o deploy |
 | `SSH_KNOWN_HOSTS` | Saída de `ssh-keyscan -p <porta> <host>` |
 
-O rsync usa `--delete`: o que não existir no site gerado é apagado de `public_html`.
+O rsync usa `--delete`: o que não existir no site gerado é apagado de `public_html`, exceto `.well-known/`, `sitio/` e `public_html_sitio/`, que não são deste site e ficam excluídas no workflow.
 
 ## Contador de acessos
 

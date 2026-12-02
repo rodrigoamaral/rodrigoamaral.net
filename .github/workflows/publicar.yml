@@ -56,6 +56,11 @@ jobs:
           SSH_TARGET_DIR: ${{ secrets.SSH_TARGET_DIR }}
         run: |
           test -f output/index.html
+          # As pastas excluídas existem em public_html mas não são deste
+          # site: o rsync não as envia nem as apaga.
           rsync -rlz --checksum --delete \
+            --exclude=/.well-known/ \
+            --exclude=/sitio/ \
+            --exclude=/public_html_sitio/ \
             -e "ssh -p $SSH_PORT -i ~/.ssh/id_deploy" \
             output/ "$SSH_USER@$SSH_HOST:$SSH_TARGET_DIR/"

@@ -1,41 +1,47 @@
 # rodrigoamaral.net
 
-My personal website. Made with [Pelican](http://getpelican.com)
+Site pessoal de Rodrigo Amaral, gerado com [Pelican](https://getpelican.com).
 
-## Installing
+## Uso
 
-Download project and submodules:
+Requer apenas o [uv](https://docs.astral.sh/uv/), que instala o Python e as dependências.
 
-    $ git clone --recursive git@github.com:rodrigoamaral/rodrigoamaral.net.git
+    uv sync
+    uv run pelican -lr          # pré-visualização em http://localhost:8000
 
-Install dependencies in a previously activated virtual environment:
+## Escrever
 
-    $ pip install -r requirements.txt
+- Texto novo: um arquivo Markdown em `content/txt/`. O nome do arquivo vira o endereço: `meu-texto.md` sai em `/txt/meu-texto/`. Cabeçalho mínimo:
 
-This site needs the `assets` Pelican plugin to allow using the [Webassets](https://github.com/miracle2k/webassets) module to manage assets such as CSS and JS files. The easiest way to make it available to this and to any other project using pelican-plugins, is to clone the entire repo into **the same directory level as the other projects** you may have:
+        Title: Título do texto
+        Date: 2026-11-16
 
-    $ git clone --recursive https://github.com/getpelican/pelican-plugins
+- A página inicial é `content/pages/sobre.md`.
+- `content/arquivo/` guarda os posts antigos. Cada um traz `:url:` e `:save_as:` fixos, para manter os endereços datados originais.
 
-Check if it is working properly by building the HTML output and starting the development server (`Ctrl+C` to stop):
+## Estrutura
 
-    $ make html
-    $ pelican --listen --verbose
+- `tema/`: tema próprio (templates Jinja e um CSS, sem JavaScript).
+- `content/extra/htaccess`: redirecionamentos das URLs antigas e página 404.
+- `content/stats/`: contador de acessos em PHP (ver abaixo).
 
-Or:
+## Publicação
 
-    $ make devserver
+Todo push gera o site no GitHub Actions; um push na `master` também o envia para a Hostinger por rsync via SSH (`.github/workflows/publicar.yml`). Segredos necessários no repositório:
 
-The site should now be available at `http://localhost:8000`.
+| Segredo | Conteúdo |
+|---|---|
+| `SSH_HOST`, `SSH_PORT`, `SSH_USER` | Dados de acesso SSH do hPanel |
+| `SSH_TARGET_DIR` | Caminho de `public_html` no servidor |
+| `SSH_KEY` | Chave privada usada só para o deploy |
+| `SSH_KNOWN_HOSTS` | Saída de `ssh-keyscan -p <porta> <host>` |
 
-## Configuring
+O rsync usa `--delete`: o que não existir no site gerado é apagado de `public_html`.
 
-TODO
+## Contador de acessos
 
-## Publishing
+`/stats/hit.php` é chamado por uma imagem de 1 pixel em cada página do site publicado e grava dia, página e total num SQLite em `stats-dados/`, ao lado de `public_html` (fora do alcance da web e do deploy). Não usa cookies nem guarda IP.
 
-Set environment variables with SSH access credentials to the hosting server:
+`/stats/` mostra os totais e pede senha. Para criá-la, uma única vez, no servidor:
 
-    export RODRIGOAMARAL_NET_SSH_HOST="the_host_address"
-    export RODRIGOAMARAL_NET_SSH_PORT="the_host_port"
-    export RODRIGOAMARAL_NET_SSH_USER="the_username"
-    export RODRIGOAMARAL_NET_SSH_TARGET_DIR="the/target/dir"
+    php -r 'echo password_hash("SUA-SENHA", PASSWORD_DEFAULT);' > stats-dados/senha.hash

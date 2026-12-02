@@ -1,0 +1,61 @@
+name: Publicar
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - name: Instalar dependências
+        run: uv sync --locked
+      - name: Gerar o site
+        run: uv run pelican -s publishconf.py --fatal errors
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: output/
+          include-hidden-files: true
+          retention-days: 7
+
+  publicar:
+    # Só a master vai para o ar.
+    if: github.ref == 'refs/heads/master'
+    needs: gerar
+    runs-on: ubuntu-latest
+    environment: producao
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: output/
+      - name: Configurar SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Enviar para a Hostinger
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_TARGET_DIR: ${{ secrets.SSH_TARGET_DIR }}
+        run: |
+          test -f output/index.html
+          rsync -rlz --checksum --delete \
+            -e "ssh -p $SSH_PORT -i ~/.ssh/id_deploy" \
+            output/ "$SSH_USER@$SSH_HOST:$SSH_TARGET_DIR/"

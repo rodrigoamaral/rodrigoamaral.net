@@ -1,0 +1,14 @@
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Páginas que foram absorvidas pela "Sobre" (agora a página inicial).
+RewriteRule ^sobre/?$ / [R=301,L]
+# /projetos/ agora é uma página própria.
+RewriteRule ^palestras/?$ /projetos/#palestras [R=301,NE,L]
+
+# Listagens e páginas que deixaram de existir.
+RewriteRule ^podcasts/?$ /arquivo/ [R=301,L]
+RewriteRule ^archives\.html$ /arquivo/ [R=301,L]
+RewriteRule ^(category|tag|author)/ /arquivo/ [R=301,L]
+RewriteRule ^index[0-9]+\.html$ / [R=301,L]

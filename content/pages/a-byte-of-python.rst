@@ -1,6 +1,8 @@
 A Byte of Python
 ################
 
+:arquivo: sim
+
 Tradução do livro "A Byte of Python" para português brasileiro
 ==============================================================
 

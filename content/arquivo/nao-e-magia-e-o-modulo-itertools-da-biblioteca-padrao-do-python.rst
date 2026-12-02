@@ -2,6 +2,8 @@ Não é magia, é o módulo itertools da biblioteca padrão do Python
 ################################################################
 
 :date: 2013-03-12 19:22
+:url: 2013/03/12/nao-e-magia-e-o-modulo-itertools-da-biblioteca-padrao-do-python/
+:save_as: 2013/03/12/nao-e-magia-e-o-modulo-itertools-da-biblioteca-padrao-do-python/index.html
 :summary: Como o módulo itertools pode ajudar a economizar linhas de código (e seu tempo).
 
 Quem

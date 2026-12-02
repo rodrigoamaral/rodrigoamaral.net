@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% set antigo = article.secao == 'arquivo' %}
+{% set secao = '' if antigo else 'txt' %}
+{% block titulo %}{{ article.title|striptags }} · {{ SITENAME }}{% endblock %}
+{% block meta %}<meta name="description" content="{{ article.summary|striptags|trim|truncate(200) }}">{% endblock %}
+{% block conteudo %}
+<article>
+<h1>{{ article.title }}</h1>
+<p class="data"><time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time></p>
+{% if antigo %}<p class="aviso">Texto de arquivo, publicado em {{ article.date.year }}. Pode estar desatualizado.</p>{% endif %}
+{{ article.content }}
+</article>
+{% endblock %}

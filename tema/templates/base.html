@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}{{ SITENAME }}{% endblock %}</title>
+{% block meta %}{% endblock %}
+<link rel="stylesheet" href="{{ SITEURL }}/theme/estilo.css">
+<link rel="icon" href="{{ SITEURL }}/favicon.ico">
+<link rel="me" href="{{ MASTODON }}">
+{% if FEED_ALL_ATOM %}<link rel="alternate" type="application/atom+xml" title="{{ SITENAME }}" href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}">{% endif %}
+</head>
+<body>
+<header class="topo">
+<a class="marca" href="{{ SITEURL }}/">{{ SITENAME }}</a>
+<nav>
+<a href="{{ SITEURL }}/"{% if secao == 'sobre' %} aria-current="page"{% endif %}>Sobre</a>
+<a href="{{ SITEURL }}/txt/"{% if secao == 'txt' %} aria-current="page"{% endif %}>Textos</a>
+</nav>
+</header>
+<main>
+{% block conteudo %}{% endblock %}
+</main>
+<footer class="rodape">
+<p>2010–{{ ANO }} {{ AUTHOR }}. Textos sob licença <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+<p><a href="{{ SITEURL }}/arquivo/">Arquivo</a> · <a href="{{ SITEURL }}/{{ FEED_ALL_ATOM or 'feeds/all.atom.xml' }}">Feed</a></p>
+</footer>
+{% if CONTADOR and output_file != '404.html' %}<img src="{{ SITEURL }}/stats/hit.php?p={{ ('/' ~ output_file|replace('index.html', ''))|urlencode }}" alt="" width="1" height="1" class="contador">{% endif %}
+</body>
+</html>

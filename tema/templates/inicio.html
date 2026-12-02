@@ -1,0 +1,21 @@
+{% extends "page.html" %}
+{% set secao = 'sobre' %}
+{% block conteudo %}
+<article>
+<h1>{{ page.title }}</h1>
+{{ page.content }}
+</article>
+{% set recentes = articles|rejectattr('secao', 'equalto', 'arquivo')|list %}
+{% if recentes %}
+<section>
+<h2>Textos recentes</h2>
+<ul class="lista">
+{% for a in recentes[:5] %}
+<li><time datetime="{{ a.date.isoformat() }}">{{ a.locale_date }}</time> <a href="{{ SITEURL }}/{{ a.url }}">{{ a.title }}</a></li>
+{% endfor %}
+</ul>
+<p class="discreto"><a href="{{ SITEURL }}/txt/">Todos os textos</a></p>
+</section>
+{% endif %}
+<p class="discreto">Coisas de antes: <a href="{{ SITEURL }}/projetos/">projetos e palestras</a>.</p>
+{% endblock %}

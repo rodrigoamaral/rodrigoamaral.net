@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{{ SITEURL }}/</loc></url>
+<url><loc>{{ SITEURL }}/txt/</loc></url>
+<url><loc>{{ SITEURL }}/arquivo/</loc></url>
+{% for a in articles %}<url><loc>{{ SITEURL }}/{{ a.url }}</loc><lastmod>{{ (a.modified or a.date).strftime('%Y-%m-%d') }}</lastmod></url>
+{% endfor %}{% for p in pages if p.save_as != 'index.html' %}<url><loc>{{ SITEURL }}/{{ p.url }}</loc></url>
+{% endfor %}</urlset>

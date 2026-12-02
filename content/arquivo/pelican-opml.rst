@@ -2,6 +2,8 @@ Compartilhando listas de podcasts em sites Pelican
 ##################################################
 
 :date: 2020-11-27
+:url: 2020/11/27/compartilhando-listas-de-podcasts-em-sites-pelican/
+:save_as: 2020/11/27/compartilhando-listas-de-podcasts-em-sites-pelican/index.html
 :summary: Como criar um plugin do Pelican para publicar uma página com uma lista de links para podcasts a partir de um arquivo no formato OPML
 
 

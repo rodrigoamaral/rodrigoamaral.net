@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set secao = 'txt' %}
+{% block titulo %}Textos · {{ SITENAME }}{% endblock %}
+{% block conteudo %}
+<h1>Textos</h1>
+{% set novos = articles|rejectattr('secao', 'equalto', 'arquivo')|list %}
+{% if novos %}
+<ul class="lista">
+{% for a in novos %}
+<li><time datetime="{{ a.date.isoformat() }}">{{ a.locale_date }}</time> <a href="{{ SITEURL }}/{{ a.url }}">{{ a.title }}</a></li>
+{% endfor %}
+</ul>
+{% else %}
+<p>Ainda não há textos novos por aqui. Eles chegam aos poucos, sem pressa.</p>
+{% endif %}
+<p class="discreto">Textos mais antigos estão no <a href="{{ SITEURL }}/arquivo/">arquivo</a>.</p>
+{% endblock %}
